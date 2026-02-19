@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #cbd5e1; /* Slate-300 background for the "desk" */
+            font-family: 'Caveat', cursive;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .notebook-page {
+            width: 100%;
+            max-width: 850px;
+            background-color: #fefaec; /* Slightly off-white/yellowish paper */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-radius: 4px 12px 12px 4px;
+            position: relative;
+            padding: 3rem 4rem 3rem 5rem;
+            
+            /* The blue horizontal lines */
+            background-image: linear-gradient(#93c5fd 1px, transparent 1px);
+            background-size: 100% 2.5rem;
+            background-position: 0 4.5rem; /* Start lines a bit down */
+            
+            font-size: 1.6rem;
+            line-height: 2.5rem; /* Must match background-size perfectly */
+            color: #1e293b;
+            min-height: 1100px;
+            overflow: hidden;
+        }
+
+        /* The red vertical margin line */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 4rem;
+            width: 2px;
+            background-color: #fca5a5;
+            z-index: 1;
+        }
+
+        /* Three punch holes */
+        .hole {
+            position: absolute;
+            left: 1.5rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+        .hole-1 { top: 10%; }
+        .hole-2 { top: 50%; transform: translateY(-50%); }
+        .hole-3 { bottom: 10%; }
+
+        /* Text container to ensure it aligns with the grid */
+        .text-content {
+            position: relative;
+            z-index: 10;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin-top: -0.3rem; /* Fine-tune adjustment to sit on the baseline */
+        }
+
+        /* Print formatting */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+                display: block;
+            }
+            .notebook-page {
+                box-shadow: none;
+                margin: 0;
+                border-radius: 0;
+                page-break-after: always;
+                min-height: 100vh;
+            }
+            .hole {
+                display: none;
+            }
+            @page {
+                margin: 0;
+                size: letter;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PAGE 1 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">CHM 001: GENERAL CHEMISTRY
+
+1a. Differentiate Precision and Accuracy
+Precision: closeness of repeated measurements to each other (reproducibility).
+Accuracy: closeness of a measurement to the true or accepted value.
+
+1b. Intensive vs Extensive property
+Intensive property: independent of sample size (e.g., density, temperature, boiling point).
+Extensive property: depends on amount of substance (e.g., mass, volume, total heat).
+
+1c. Balance the redox reaction in alkaline medium and identify oxidizing/reducing agents
+Cr2O7^2- + Fe^2+ + OH^- -> Fe(OH)3 + Cr2O3
+Balanced equation in basic medium:
+Cr2O7^2- + 6 Fe^2+ + 14 OH^- -> 6 Fe(OH)3 + 2 Cr(OH)3
+Oxidizing agent: Cr2O7^2-
+Reducing agent: Fe^2+
+
+1d. Three Bohr postulates for hydrogen atom
+1. Electrons move in certain allowed stationary orbits without radiating energy.
+2. Allowed orbits have quantized angular momentum: mvr = nħ where n = 1,2,3,...
+3. Radiation is emitted or absorbed when an electron jumps between allowed orbits; hν = Ei - Ef.
+
+1d(ii). Wavelength and energy of electron in n=3 (Bohr model)
+En = -13.6 eV / n^2
+E3 = -13.6 / 9 = -1.511 eV = -2.42 x 10^-19 J
+Bohr radius a0 = 5.29 x 10^-11 m
+r3 = 9 a0 = 4.761 x 10^-10 m
+Standing-wave condition: 2π rn = n λ
+λ = 2π r3 / 3 ≈ 9.97 x 10^-10 m</div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">2a. Aluminum sulfate production
+2 Al(OH)3 + 3 H2SO4 -> Al2(SO4)3 + 6 H2O
+Molar mass Al2(SO4)3 ≈ 342.14 g·mol^-1
+Moles product for 100.0 g: 100.0 / 342.14 = 0.2923 mol
+Moles H2SO4 required = 0.2923 × 3 = 0.8769 mol
+Mass H2SO4 = 0.8769 × 98.08 ≈ 85.9 g
+Molar mass Al(OH)3 ≈ 77.98 g·mol^-1
+Moles Al(OH)3 required = 0.2923 × 2 = 0.5846 mol
+Mass Al(OH)3 required = 0.5846 × 77.98 ≈ 45.6 g
+Given 43.3 g Al(OH)3 available -> Al(OH)3 is the limiting reagent; H2SO4 is in excess.
+
+2b. Quantum numbers
+Principal (n): energy level, positive integer (1,2,3...)
+Azimuthal (l): orbital angular momentum quantum number (0 to n-1)
+Magnetic (ml): orientation of orbital (integer from -l to +l)
+Spin (ms): electron spin projection, +1/2 or -1/2
+
+2c. Conjugate acid-base pairs
+i) NH3 + F^- ⇌ HF + NH2^-
+Conjugate pairs: NH3/NH2^- and HF/F^-
+ii) HO^- + CH3COOH ⇌ CH3COO^- + H2O
+Conjugate pairs: CH3COOH/CH3COO^- and H2O/HO^-
+
+2d. Molarity vs Molality
+Molarity (M) = moles solute per liter of solution (temperature-dependent).
+Molality (m) = moles solute per kilogram of solvent (temperature-independent).</div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">CHE 001 AOC TOPICS (CRAM NOTES)
+
+Define lattice energy
+Lattice energy: energy released when gaseous ions form one mole of an ionic solid (or energy required to separate one mole of solid into gaseous ions).
+
+Effect of ionic charge and crystal structure on lattice energy
+Ionic charge: lattice energy increases with larger ionic charges (proportional to product of charges).
+Crystal structure/ionic size: smaller ions and closer packing increase lattice energy; coordination number affects interionic distances.
+
+Define atomic size
+Atomic size (radius): distance from nucleus to outer boundary of electron cloud; common measures: covalent radius, van der Waals radius, metallic radius.
+
+Explain formation of ionic bond (NaCl example) and energy changes
+Na -> Na^+ + e^- (ionization energy, endothermic)
+Cl + e^- -> Cl^- (electron affinity, exothermic)
+Na^+ + Cl^- -> NaCl(s) (lattice energy, strongly exothermic)
+Net formation enthalpy = ionization energy + electron affinity + lattice energy (Born-Haber cycle).
+
+Rank α, β, γ radiation by wavelength, frequency, penetrating power, velocity
+Attribute: Wavelength | Alpha: Largest | Beta: Intermediate | Gamma: Smallest
+Attribute: Frequency | Alpha: Lowest | Beta: Intermediate | Gamma: Highest
+Attribute: Penetrating power | Alpha: Lowest | Beta: Moderate | Gamma: Highest
+Attribute: Velocity | Alpha: Particle, much less than c | Beta: Particle, can approach c | Gamma: Electromagnetic, = c
+
+Define nuclear fission
+Nuclear fission: splitting of a heavy nucleus into lighter nuclei with release of neutrons and large energy.
+
+Define fuel cell
+Fuel cell: device that converts chemical energy of a fuel and an oxidant directly into electrical energy via redox reactions.</div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">Electrolysis of CuSO4 with platinum electrodes
+Cathode (reduction): Cu^2+ + 2 e^- -> Cu(s)
+Anode (oxidation on Pt): 2 H2O -> O2 + 4 H^+ + 4 e^-
+Net: copper plates at cathode; oxygen evolves at anode; sulfate remains in solution.
+
+Translocation of uranium (environmental mobility)
+Uranium mobility depends on oxidation state and chemical form: U^6+ (uranyl) is soluble and mobile; U^4+ is less soluble. Decay products and geochemical conditions control transport in soil and water.
+
+CHE 002: PHYSICAL CHEMISTRY (CRAM NOTES)
+
+Second law of thermodynamics
+In any spontaneous process the total entropy of an isolated system increases; entropy never decreases for an isolated system.
+
+Activation energy
+Minimum energy colliding particles must have for a reaction to occur.
+
+Reaction mechanism, elementary steps, molecularity, order of reaction
+Reaction mechanism: sequence of elementary steps converting reactants to products.
+Elementary step: single collision event; molecularity = number of species colliding (uni-, bi-, termolecular).
+Order of reaction: exponent(s) in the rate law; overall order = sum of exponents.
+
+Collision theory and factors affecting it
+Reactions occur when particles collide with energy ≥ Ea and correct orientation. Factors: concentration, temperature, surface area, catalysts, nature of reactants.
+
+Le Châtelier’s principle; buffer; common-ion effect; Ksp
+Le Châtelier: equilibrium shifts to oppose applied change (concentration, pressure, temperature).
+Buffer: weak acid + conjugate base (or weak base + conjugate acid) that resists pH change.
+Common-ion effect: adding an ion common to an equilibrium reduces solubility or shifts equilibrium.
+Ksp: for AmBn ⇌ m A^{n+} + n B^{m-}, Ksp = [A]^m [B]^n.</div>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">Henderson–Hasselbalch equation
+pH = pKa + log([A^-]/[HA])
+If [A^-] = [HA], pH = pKa.
+
+Ksp from solubility (example)
+For 1:1 salt (NaCl) with solubility s, Ksp = s^2. If s = 1.8 x 10^-5 M, Ksp = (1.8 x 10^-5)^2 = 3.24 x 10^-10.
+
+Factors affecting rate of reaction
+Concentration, temperature, surface area, catalyst, pressure (gases), solvent, nature of reactants.
+
+Vapor pressure / mole fraction worked example
+90 g ethanol (M = 46 g·mol^-1) -> neth = 90/46 = 1.9565 mol
+30 g methanol (M = 32 g·mol^-1) -> nmeth = 30/32 = 0.9375 mol
+Total moles = 2.8940 mol
+xeth = 1.9565/2.8940 = 0.676
+xmeth = 0.9375/2.8940 = 0.324
+Peth = xeth  Peth^o = 0.676  75 = 50.7 mmHg
+Pmeth = xmeth  Pmeth^o = 0.324  22 = 7.13 mmHg
+Ptotal = 50.7 + 7.13 = 57.83 mmHg
+
+Combustion analysis worked example
+Sample mass = 4.06 g; CO2 produced = 0.33 g; H2O produced = 0.54 g
+Moles CO2 = 0.33/44.01 = 0.00750 mol -> moles C = 0.00750 mol -> mass C = 0.00750  12.01 = 0.0901 g
+Moles H2O = 0.54/18.016 = 0.02997 mol -> moles H atoms = 2  0.02997 = 0.05994 mol -> mass H = 0.05994 * 1.008 = 0.0604 g
+Mass of other element = 4.06 - 0.0901 - 0.0604 = 3.9095 g
+Without the atomic mass of the unknown element or the molar mass of the compound, empirical formula cannot be uniquely determined.
+
+Photoelectric effect and black-body radiation
+Photoelectric effect: emission of electrons from a material when it absorbs light of sufficient frequency; KEmax = hν - φ. Key observations: threshold frequency exists; KE depends on frequency not intensity.
+Black-body radiation: Planck proposed quantized energy E = n h ν to resolve ultraviolet catastrophe.</div>
+    </div>
+
+    <!-- PAGE 6 -->
+    <div class="notebook-page">
+        <div class="hole hole-1"></div>
+        <div class="hole hole-2"></div>
+        <div class="hole hole-3"></div>
+        <div class="text-content">Quantization and quantum
+Quantization: physical quantities take discrete values.
+Quantum: smallest discrete unit of a physical quantity (e.g., photon).
+
+Isotopes, isoelectronic species, isotopy
+Isotopes: same Z, different neutrons.
+Isoelectronic species: different species with same number of electrons and identical electronic configuration.
+Isotopy: occurrence or study of isotopes.
+
+Bohr postulates of hydrogen atom
+1. Electrons occupy allowed stationary orbits without radiating energy.
+2. Angular momentum quantized: m v r = n ħ.
+3. Photons emitted/absorbed when electrons transition: h ν = Ei - Ef.
+
+---END OF TEXT---</div>
+    </div>
+
+</body>
+</html>
